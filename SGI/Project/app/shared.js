@@ -12,7 +12,7 @@ export function money(amount) {
 }
 
 export function productImage(item, view = 0) {
-  return `../trotinetes/${item.folder}/png/${views[view].file}.png`;
+  return `./assets/trotinetes/${item.folder}/${views[view].file}.svg`;
 }
 
 export function tint(item, color) {

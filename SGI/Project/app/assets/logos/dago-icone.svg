@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" role="img" aria-labelledby="title">
+  <title id="title">DaGo Trotinetes</title>
+  <rect x="6" y="6" width="96" height="96" rx="24" fill="#BFF24A" />
+  <circle fill="none" stroke="#14231D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="72" r="8" />
+  <circle fill="none" stroke="#14231D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" cx="77" cy="72" r="8" />
+  <path fill="none" stroke="#14231D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M32 64h29l8-10m8 10L65 34H54" />
+  <path d="M23 49h19m-14 8h10" fill="none" stroke="#14231D" stroke-width="3" stroke-linecap="round" />
+</svg>
