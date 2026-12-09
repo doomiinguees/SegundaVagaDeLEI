@@ -1,0 +1,58 @@
+package aed.pesquisa.algoritmos;
+
+import aed.Comparacao;
+
+/**
+ * @author Actual code:
+ * Carlos Urbano<carlos.urbano@ulo.pt>
+ * Catarina Reis<catarina.reis@ulo.pt>
+ * Marco Ferreira<marco.ferreira@ulo.pt>
+ * João Ramos<joao.f.ramos@ulo.pt>
+ * Sónia Luz<sonia.luz@ulo.pt>
+ * Original code: José Magno<jose.magno@ulo.pt>
+ */
+public class PesquisaTernariaIterativa<T> extends AlgoritmoPesquisa<T> {
+    public PesquisaTernariaIterativa(Comparacao<T> criterio) {
+        super(criterio);
+    }
+
+    @Override
+    public int pesquisar(T elemento, T... elementos) {
+        int indiceUltimoElemento = elementos.length - 1;
+        if (elementos.length == 0 ||
+                criterio.comparar(elemento, elementos[0]) < 0 ||
+                criterio.comparar(elemento, elementos[indiceUltimoElemento]) > 0) {
+            return NAO_ENCONTRADO;
+        }
+        int esq = 0;
+        int dir = indiceUltimoElemento;
+
+
+        while (esq <= dir) {
+            int terco = (dir - esq) / 3;
+            int terco1 = esq + terco;
+
+            int cp = criterio.comparar(elemento, elementos[terco1]);    //b)
+            if (cp < 0) {//i
+                dir = terco1 - 1;
+                continue;
+            }
+            if (cp > 0) {//ii
+                int terco2 = dir - terco;
+                cp = criterio.comparar(elemento, elementos[terco2]);
+                if (cp < 0) {//1
+                    esq = terco1 + 1;
+                    dir = terco2 - 1;
+                    continue;
+                }
+                if (cp > 0) {//2
+                    esq = terco2 + 1;
+                    continue;
+                }
+                return terco2; //3
+            }
+            return terco1; //iii
+        }
+        return NAO_ENCONTRADO;
+    }
+}

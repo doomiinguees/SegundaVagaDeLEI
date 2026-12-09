@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Canvas xmlns="http://www.jgrasp.org">
+  <Language>Java</Language>
+  <ShowTypes>false</ShowTypes>
+  <Version>2</Version>
+  <Grid>
+    <Snap>true</Snap>
+    <Show>false</Show>
+  </Grid>
+  <Scope id="0">
+    <Name>pesquisar</Name>
+    <Signature>(Ljava/lang/Object;[Ljava/lang/Object;)I</Signature>
+    <DeclaringType>aed.pesquisa.algoritmos.PesquisaTernariaRecursiva</DeclaringType>
+    <Depth>2</Depth>
+  </Scope>
+  <Scope id="2">
+    <Name>pesquisarRecursivo</Name>
+    <Signature>(Ljava/lang/Object;II[Ljava/lang/Object;)I</Signature>
+    <DeclaringType>aed.pesquisa.algoritmos.PesquisaTernariaRecursiva</DeclaringType>
+    <Depth>3</Depth>
+  </Scope>
+  <Scope id="1">
+    <Name>pesquisarRecursivo</Name>
+    <Signature>(Ljava/lang/Object;II[Ljava/lang/Object;)I</Signature>
+    <DeclaringType>aed.pesquisa.algoritmos.PesquisaTernariaRecursiva</DeclaringType>
+    <Depth>5</Depth>
+  </Scope>
+  <Frame>
+    <Bounds>
+      <AutoSize>true</AutoSize>
+      <X>20</X>
+      <Y>40</Y>
+      <W>142</W>
+      <H>47</H>
+    </Bounds>
+    <Viewer>
+      <ScopeID>0</ScopeID>
+      <Expression>`local java.lang.Object` elemento</Expression>
+      <ViewerClass>jgrasp_viewers._X_PresentationToStringView</ViewerClass>
+    </Viewer>
+  </Frame>
+  <Frame>
+    <Bounds>
+      <AutoSize>true</AutoSize>
+      <X>20</X>
+      <Y>360</Y>
+      <W>607</W>
+      <H>101</H>
+    </Bounds>
+    <Viewer>
+      <ScopeID>1</ScopeID>
+      <Expression>`local java.lang.Object[]` elementos</Expression>
+      <ViewerClass>jgrasp_viewers._X_A_PresentationView</ViewerClass>
+      <ViewerData>
+        <Embedded>true</Embedded>
+        <Round>false</Round>
+      </ViewerData>
+    </Viewer>
+  </Frame>
+  <Frame>
+    <Bounds>
+      <AutoSize>true</AutoSize>
+      <X>160</X>
+      <Y>40</Y>
+      <W>142</W>
+      <H>47</H>
+    </Bounds>
+    <Viewer>
+      <ScopeID>2</ScopeID>
+      <Expression>`local int` cp &lt; 0 ? "esquerda" : "calcular terco2"</Expression>
+      <ViewerClass>jgrasp_viewers._X_PresentationToStringView</ViewerClass>
+    </Viewer>
+  </Frame>
+  <Frame>
+    <Bounds>
+      <AutoSize>true</AutoSize>
+      <X>30</X>
+      <Y>100</Y>
+      <W>629</W>
+      <H>199</H>
+    </Bounds>
+    <Viewer>
+      <ScopeID>0</ScopeID>
+      <Expression>`local java.lang.Object[]` elementos</Expression>
+      <Indices>esq#dir#terco1#terco2</Indices>
+      <ViewerClass>jgrasp_viewers._X_A_PresentationView</ViewerClass>
+      <ViewerData>
+        <Embedded>true</Embedded>
+        <Round>false</Round>
+      </ViewerData>
+    </Viewer>
+  </Frame>
+  <Size>
+    <W>640</W>
+    <H>631</H>
+  </Size>
+  <ESize>
+    <W>640</W>
+    <H>631</H>
+  </ESize>
+</Canvas>

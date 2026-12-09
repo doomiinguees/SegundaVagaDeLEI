@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrinho · DaGo Trotinetes</title>
+  <link rel="icon" href="../logos/dago-icone.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="cart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container masthead">
+      <a href="index.html">
+        <img src="../logos/dago-trotinetes.svg" alt="DaGo Trotinetes">
+      </a>
+    </div>
+    <div class="nav-band">
+      <nav class="container navigation" aria-label="Navegação principal" data-label="navigation">
+        <div class="nav-links">
+          <a href="index.html" data-text="home">Início</a>
+          <a href="cart.html" aria-current="page"><span data-text="cart">Carrinho</span><span class="cart-count" data-count hidden></span></a>
+        </div>
+        <button class="language" type="button" data-language aria-label="Mudar para inglês">PT / EN</button>
+      </nav>
+    </div>
+  </header>
+
+    <main class="cart" data-cart></main>
+</body>
+</html>

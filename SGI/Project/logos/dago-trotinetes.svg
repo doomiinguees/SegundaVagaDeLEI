@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="108" viewBox="0 0 304 108" role="img" aria-labelledby="title">
+  <title id="title">DaGo Trotinetes</title>
+  <rect x="6" y="6" width="96" height="96" rx="24" fill="#BFF24A" />
+  <circle fill="none" stroke="#14231D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="72" r="8" />
+  <circle fill="none" stroke="#14231D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" cx="77" cy="72" r="8" />
+  <path fill="none" stroke="#14231D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M32 64h29l8-10m8 10L65 34H54" />
+  <path d="M23 49h19m-14 8h10" fill="none" stroke="#14231D" stroke-width="3" stroke-linecap="round" />
+  <path fill="#14231D" fill-rule="evenodd" transform="matrix(1,0,-0.14054,1,5,0)" d="M126 23h21c15 0 24 9 24 22s-9 22-24 22h-21zm11 10v24h9c9 0 14-4 14-12s-5-12-14-12z" />
+  <path fill="#14231D" fill-rule="evenodd" transform="matrix(1,0,-0.14054,1,5,0)" d="M200 33h10v34h-10v-4c-3 3-6 5-11 5-9 0-15-7-15-18s6-18 15-18c5 0 8 2 11 5zm-16 17c0 6 3 9 8 9s8-3 8-9-3-9-8-9-8 3-8 9z" />
+  <path fill="#14231D" fill-rule="evenodd" transform="matrix(1,0,-0.14054,1,5,0)" d="M238 22c8 0 15 3 19 8l-7 7c-3-3-7-5-12-5-8 0-13 5-13 13s5 13 13 13c4 0 7-1 10-3v-5h-11v-9h21v19c-5 5-12 8-20 8-14 0-24-10-24-23s10-23 24-23z" />
+  <path fill="#14231D" fill-rule="evenodd" transform="matrix(1,0,-0.14054,1,5,0)" d="M280 32c11 0 19 7 19 18s-8 18-19 18-18-7-18-18 7-18 18-18zm0 9c-5 0-8 4-8 9s3 9 8 9 9-4 9-9-4-9-9-9z" />
+  <path fill="none" stroke="#14231D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(121 80)" d="M0 0h9M4.5 0v11" />
+  <path fill="none" stroke="#14231D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(121 80)" d="M16 11V0h4.5a3 3 0 0 1 0 6H16m4 0 4 5" />
+  <rect fill="none" stroke="#14231D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(121 80)" x="31" width="9" height="11" rx="4" />
+  <path fill="none" stroke="#14231D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(121 80)" d="M47 0h9M51.5 0v11m12-11v11m8 0V0l8 11V0m16 0h-8v11h8m-8-5.5h6.5M102 0h9m-4.5 0v11M126 0h-8v11h8m-8-5.5h6.5M141 1c-2-2-8-2-8 2 0 3 8 2 8 5 0 4-6 4-8 2" />
+</svg>

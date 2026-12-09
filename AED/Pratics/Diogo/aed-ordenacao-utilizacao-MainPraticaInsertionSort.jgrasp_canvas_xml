@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Canvas xmlns="http://www.jgrasp.org">
+  <Language>Java</Language>
+  <ShowTypes>false</ShowTypes>
+  <Version>2</Version>
+  <Grid>
+    <Snap>true</Snap>
+    <Show>false</Show>
+  </Grid>
+  <Scope id="0">
+    <Name>ordenar</Name>
+    <Signature>([Ljava/lang/Object;)V</Signature>
+    <DeclaringType>aed.ordenacao.algoritmos.InsertionSort</DeclaringType>
+    <Depth>2</Depth>
+  </Scope>
+  <Frame>
+    <Bounds>
+      <AutoSize>true</AutoSize>
+      <X>30</X>
+      <Y>120</Y>
+      <W>405</W>
+      <H>157</H>
+    </Bounds>
+    <Viewer>
+      <ScopeID>0</ScopeID>
+      <Expression>`local java.lang.Object[]` elementos</Expression>
+      <Indices>i#j</Indices>
+      <ViewerClass>jgrasp_viewers._X_A_PresentationView</ViewerClass>
+      <ViewerData>
+        <Embedded>true</Embedded>
+        <Round>false</Round>
+      </ViewerData>
+    </Viewer>
+  </Frame>
+  <Frame>
+    <Bounds>
+      <AutoSize>true</AutoSize>
+      <X>200</X>
+      <Y>40</Y>
+      <W>142</W>
+      <H>49</H>
+    </Bounds>
+    <LabelLoc>
+      <WO>false</WO>
+    </LabelLoc>
+    <Viewer>
+      <Expression>j &gt;= 0 &amp;&amp; criterio.comparar(aux, elementos[j]) &lt; 0</Expression>
+      <ViewerClass>jgrasp_viewers._X_ElementView</ViewerClass>
+    </Viewer>
+  </Frame>
+  <Frame>
+    <Bounds>
+      <AutoSize>true</AutoSize>
+      <X>40</X>
+      <Y>40</Y>
+      <W>142</W>
+      <H>47</H>
+    </Bounds>
+    <Viewer>
+      <ScopeID>0</ScopeID>
+      <Expression>`local java.lang.Object` aux</Expression>
+      <ViewerClass>jgrasp_viewers._X_PresentationToStringView</ViewerClass>
+    </Viewer>
+  </Frame>
+  <Size>
+    <W>739</W>
+    <H>408</H>
+  </Size>
+  <ESize>
+    <W>739</W>
+    <H>408</H>
+  </ESize>
+</Canvas>

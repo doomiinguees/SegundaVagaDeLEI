@@ -1,0 +1,82 @@
+import { translations } from './translations.js';
+import { products, colors, bases, views, cartKey, languageKey, state } from './variables.js';
+
+export function t(key) {
+  return translations[state.language][key];
+}
+
+export function money(amount) {
+  return new Intl.NumberFormat(state.language === 'pt' ? 'pt-PT' : 'en-IE', {
+    style: 'currency', currency: 'EUR',
+  }).format(amount);
+}
+
+export function productImage(item, view = 0) {
+  return `../trotinetes/${item.folder}/png/${views[view].file}.png`;
+}
+
+export function tint(item, color) {
+  return `hue-rotate(${colors[color].hue - colors[item.color].hue}deg)`;
+}
+
+export function readCart() {
+  const saved = localStorage.getItem(cartKey);
+  try {
+    const lines = JSON.parse(saved);
+    return Array.isArray(lines) ? lines.filter(line =>
+      line && products.some(({ id }) => id === line.id) &&
+      Object.hasOwn(colors, line.color) && Object.hasOwn(bases, line.base) &&
+      Number.isSafeInteger(line.quantity) && line.quantity > 0
+    ) : [];
+  } catch {
+    return [];
+  }
+}
+
+function updateCount() {
+  const count = readCart().reduce((sum, line) => sum + line.quantity, 0);
+  const badge = document.querySelector('[data-count]');
+  badge.textContent = count;
+  badge.hidden = count === 0;
+}
+
+export function saveCart(lines) {
+  localStorage.setItem(cartKey, JSON.stringify(lines));
+  updateCount();
+}
+
+function renderPage(title, renderContent) {
+  document.documentElement.lang = state.language === 'pt' ? 'pt-PT' : 'en';
+  document.querySelectorAll('[data-text]').forEach(element => {
+    element.textContent = t(element.dataset.text);
+  });
+  document.querySelectorAll('[data-label]').forEach(element => {
+    element.setAttribute('aria-label', t(element.dataset.label));
+  });
+  const switcher = document.querySelector('[data-language]');
+  switcher.textContent = state.language === 'pt' ? 'PT / EN' : 'EN / PT';
+  switcher.setAttribute('aria-label', t('switchLanguage'));
+  document.title = `${title()} · DaGo Trotinetes`;
+  updateCount();
+  renderContent();
+}
+
+export function initializePage(title, renderContent, onCartChange) {
+  const render = () => renderPage(title, renderContent);
+  document.querySelector('[data-language]').addEventListener('click', () => {
+    state.language = state.language === 'pt' ? 'en' : 'pt';
+    localStorage.setItem(languageKey, state.language);
+    render();
+  });
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    state.language = localStorage.getItem(languageKey) === 'en' ? 'en' : 'pt';
+    render();
+  });
+  window.addEventListener('storage', ({ key }) => {
+    if (key !== cartKey) return;
+    updateCount();
+    onCartChange?.();
+  });
+  render();
+}
