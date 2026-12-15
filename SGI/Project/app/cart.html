@@ -4,11 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carrinho · DaGo Trotinetes</title>
+  <meta name="description" data-content="cartDescription" content="Revê as trotinetes DaGo no teu carrinho antes de finalizar a compra.">
+  <!-- O carrinho é pessoal: não deve aparecer nos motores de busca. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#262829">
   <link rel="icon" href="./assets/logos/dago-icone.svg">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="cart.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo" data-text="skip">Saltar para o conteúdo</a>
   <header class="site-header">
     <div class="container masthead">
       <a href="index.html">
@@ -26,6 +31,6 @@
     </div>
   </header>
 
-    <main class="cart" data-cart></main>
+  <main class="cart" id="conteudo" data-cart></main>
 </body>
 </html>

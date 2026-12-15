@@ -1,51 +1,177 @@
 <!doctype html>
 <html lang="pt-PT">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trotinetes · DaGo Trotinetes</title>
-  <link rel="icon" href="./assets/logos/dago-icone.svg">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="index.js"></script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="container masthead">
-      <a href="index.html">
-        <img src="./assets/logos/dago-trotinetes.svg" alt="DaGo Trotinetes" data-alt="siteName">
-      </a>
-    </div>
-    <div class="nav-band">
-      <nav class="container navigation" aria-label="Navegação principal" data-label="navigation">
-        <div class="nav-links">
-          <a href="index.html" aria-current="page" data-text="home">Início</a>
-          <a href="cart.html"><span data-text="cart">Carrinho</span><span class="cart-count" data-count hidden></span></a>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trotinetes elétricas dobráveis · DaGo Trotinetes</title>
+    <meta name="description" data-content="homeDescription"
+      content="Trotinetes elétricas dobráveis DaGo: Urbana, Compacta e Suspensão. Vê cada modelo em 3D, abre e fecha a trotinete e escolhe a cor.">
+    <meta name="theme-color" content="#262829">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DaGo Trotinetes">
+    <meta property="og:title"
+      content="Trotinetes elétricas dobráveis · DaGo Trotinetes">
+    <meta property="og:description"
+      content="Urbana, Compacta e Suspensão: vê cada trotinete em 3D e escolhe a tua.">
+    <meta property="og:image"
+      content="./assets/trotinetes/urbana-azul-ciano/webp/02-lateral-800.webp">
+    <meta property="og:locale" content="pt_PT">
+    <link rel="icon" href="./assets/logos/dago-icone.svg">
+    <!-- Carregamento rápido: a primeira imagem (LCP) e as ligações aos CDN começam logo. -->
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      href="./assets/trotinetes/urbana-azul-ciano/webp/02-lateral-800.webp"
+      imagesrcset="./assets/trotinetes/urbana-azul-ciano/webp/02-lateral-400.webp 400w, ./assets/trotinetes/urbana-azul-ciano/webp/02-lateral-800.webp 800w"
+      imagesizes="(max-width: 42rem) 80vw, 32rem">
+    <link rel="modulepreload" href="vendor/anime.min.js">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="index.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo" data-text="skip">Saltar para o
+      conteúdo</a>
+    <header class="site-header">
+      <div class="container masthead">
+        <a href="index.html">
+          <img src="./assets/logos/dago-trotinetes.svg" alt="DaGo Trotinetes" data-alt="siteName">
+        </a>
+      </div>
+      <div class="nav-band">
+        <nav class="container navigation" aria-label="Navegação principal"
+          data-label="navigation">
+          <div class="nav-links">
+            <a href="index.html" aria-current="page" data-text="home">Início</a>
+            <a href="cart.html"><span data-text="cart">Carrinho</span><span
+                class="cart-count" data-count hidden></span></a>
+          </div>
+          <button class="language" type="button" data-language
+            aria-label="Mudar para inglês">PT / EN</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <h1 class="hero-title" id="hero-title"
+            data-text="homeHeading">Trotinetes elétricas DaGo</h1>
         </div>
-        <button class="language" type="button" data-language aria-label="Mudar para inglês">PT / EN</button>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="hero" aria-label="Trotinetes em destaque" data-label="featured">
-      <div class="hero-viewport" id="featured-slides" data-featured-slides>
-        <div class="hero-slide">
-          <div class="container hero-layout">
-            <a class="hero-image-link" href="detailView.html?produto=urbana" draggable="false">
-              <img class="hero-image" src="./assets/trotinetes/urbana-azul-ciano/02-lateral.svg" alt="DaGo Urbana" draggable="false">
-            </a>
-            <div class="hero-copy">
-              <h1><a href="detailView.html?produto=urbana">DaGo Urbana</a></h1>
-              <p>Para as voltas de todos os dias.</p>
-              <a class="button" href="detailView.html?produto=urbana">Ver mais</a>
+        <div class="carousel" data-carousel aria-roledescription="carrossel"
+          aria-label="Trotinetes em destaque" data-label="featured">
+          <div class="carousel-stage">
+            <ul class="carousel-track" data-track>
+              <li class="slide" role="group" aria-roledescription="diapositivo"
+                aria-label="1 de 3" style="--slide-accent: #00bdd7">
+                <article class="card">
+                  <img class="card-image"
+                    src="./assets/trotinetes/urbana-azul-ciano/webp/02-lateral-800.webp"
+                    srcset="./assets/trotinetes/urbana-azul-ciano/webp/02-lateral-400.webp 400w, ./assets/trotinetes/urbana-azul-ciano/webp/02-lateral-800.webp 800w"
+                    sizes="(max-width: 42rem) 80vw, 32rem" width="800"
+                    height="800"
+                    alt="Trotinete elétrica DaGo Urbana azul ciano, vista lateral"
+                    fetchpriority="high" decoding="async">
+                  <div class="card-head">
+                    <h2 data-product-name="urbana">DaGo Urbana</h2>
+                    <p class="card-sub"><span data-text="from">Desde</span>
+                      <span data-price="urbana">399,00 €</span></p>
+                  </div>
+                  <p class="card-text"><span data-text="urbana">Para as voltas
+                      de todos os dias.</span> <span data-text="cardHint">Vê-a
+                      em 3D, abre-a e fecha-a, e escolhe a tua cor.</span></p>
+                  <a class="card-cta"
+                    href="detailView.html?produto=urbana"><span
+                      data-text="seeMore">Ver mais</span><span
+                      class="visually-hidden"> – <span data-product-name="urbana">DaGo Urbana</span></span></a>
+                </article>
+              </li>
+              <li class="slide" role="group" aria-roledescription="diapositivo"
+                aria-label="2 de 3" style="--slide-accent: #77d918">
+                <article class="card">
+                  <img class="card-image"
+                    src="./assets/trotinetes/compacta-verde-lima/webp/02-lateral-800.webp"
+                    srcset="./assets/trotinetes/compacta-verde-lima/webp/02-lateral-400.webp 400w, ./assets/trotinetes/compacta-verde-lima/webp/02-lateral-800.webp 800w"
+                    sizes="(max-width: 42rem) 80vw, 32rem" width="800"
+                    height="800"
+                    alt="Trotinete elétrica DaGo Compacta verde lima, vista lateral"
+                    fetchpriority="low" decoding="async">
+                  <div class="card-head">
+                    <h2 data-product-name="compacta">DaGo Compacta</h2>
+                    <p class="card-sub"><span data-text="from">Desde</span>
+                      <span data-price="compacta">349,00 €</span></p>
+                  </div>
+                  <p class="card-text"><span data-text="compacta">Dobra-se para
+                      ocupar menos espaço.</span> <span
+                      data-text="cardHint">Vê-a em 3D, abre-a e fecha-a, e
+                      escolhe a tua cor.</span></p>
+                  <a class="card-cta"
+                    href="detailView.html?produto=compacta"><span
+                      data-text="seeMore">Ver mais</span><span
+                      class="visually-hidden"> – <span data-product-name="compacta">DaGo Compacta</span></span></a>
+                </article>
+              </li>
+              <li class="slide" role="group" aria-roledescription="diapositivo"
+                aria-label="3 de 3" style="--slide-accent: #f37c25">
+                <article class="card">
+                  <img class="card-image"
+                    src="./assets/trotinetes/suspensao-laranja/webp/02-lateral-800.webp"
+                    srcset="./assets/trotinetes/suspensao-laranja/webp/02-lateral-400.webp 400w, ./assets/trotinetes/suspensao-laranja/webp/02-lateral-800.webp 800w"
+                    sizes="(max-width: 42rem) 80vw, 32rem" width="800"
+                    height="800"
+                    alt="Trotinete elétrica DaGo Suspensão laranja, vista lateral"
+                    fetchpriority="low" decoding="async">
+                  <div class="card-head">
+                    <h2 data-product-name="suspensao">DaGo Suspensão</h2>
+                    <p class="card-sub"><span data-text="from">Desde</span>
+                      <span data-price="suspensao">499,00 €</span></p>
+                  </div>
+                  <p class="card-text"><span data-text="suspensao">Com suspensão
+                      para os trajetos mais irregulares.</span> <span
+                      data-text="cardHint">Vê-a em 3D, abre-a e fecha-a, e
+                      escolhe a tua cor.</span></p>
+                  <a class="card-cta"
+                    href="detailView.html?produto=suspensao"><span
+                      data-text="seeMore">Ver mais</span><span
+                      class="visually-hidden"> – <span data-product-name="suspensao">DaGo Suspensão</span></span></a>
+                </article>
+              </li>
+            </ul>
+            <button class="carousel-arrow carousel-arrow--prev" type="button"
+              data-step="-1" aria-label="Trotinete anterior"
+              data-label="previous">
+              <svg viewBox="0 0 24 24" width="20" height="20"
+                aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none"
+                  stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <button class="carousel-arrow carousel-arrow--next" type="button"
+              data-step="1" aria-label="Trotinete seguinte" data-label="next">
+              <svg viewBox="0 0 24 24" width="20" height="20"
+                aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none"
+                  stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </div>
+          <div class="carousel-nav">
+            <div class="dots">
+              <button class="dot" type="button" data-goto="0"
+                data-name="urbana"
+                aria-label="Mostrar DaGo Urbana"></button>
+              <button class="dot" type="button" data-goto="1"
+                data-name="compacta"
+                aria-label="Mostrar DaGo Compacta"></button>
+              <button class="dot" type="button" data-goto="2"
+                data-name="suspensao"
+                aria-label="Mostrar DaGo Suspensão"></button>
             </div>
           </div>
         </div>
-      </div>
-      <button class="hero-arrow" type="button" data-slide-step="-1" data-label="previous" aria-label="Anterior" aria-controls="featured-slides" hidden></button>
-      <button class="hero-arrow" type="button" data-slide-step="1" data-label="next" aria-label="Seguinte" aria-controls="featured-slides" hidden></button>
-      <span class="hero-announcement" data-slide-announcement aria-live="polite"></span>
-    </section>
-    <section class="container catalog" aria-label="Trotinetes" data-label="catalog" data-catalog></section>
-  </main>
-</body>
+      </section>
+
+      <section class="container catalog-section"
+        aria-labelledby="catalog-title">
+        <h2 class="section-title" id="catalog-title"
+          data-text="allScooters">Todas as trotinetes</h2>
+        <div class="catalog" data-catalog></div>
+      </section>
+    </main>
+  </body>
 </html>

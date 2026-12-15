@@ -15,13 +15,20 @@ export function money(amount) {
   }).format(amount);
 }
 
-export function productImage(item, view = 0) {
-  return `./assets/trotinetes/${item.folder}/${views[view].file}.svg`;
+// Imagens otimizadas em WebP (400 px e 800 px) geradas a partir dos PNG de 1254 px.
+export function productImage(item, view = 0, size = 800) {
+  return `./assets/trotinetes/${item.folder}/webp/${views[view].file}-${size}.webp`;
+}
+
+export function productSrcset(item, view = 0) {
+  return `${productImage(item, view, 400)} 400w, ${productImage(item, view, 800)} 800w`;
 }
 
 export function tint(item, color) {
   return `hue-rotate(${colors[color].hue - colors[item.color].hue}deg)`;
 }
+
+export const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 export function readCart() {
   const saved = localStorage.getItem(cartKey);
@@ -59,6 +66,13 @@ function renderPage(title, renderContent) {
   });
   document.querySelectorAll('[data-alt]').forEach(element => {
     element.alt = t(element.dataset.alt);
+  });
+  document.querySelectorAll('[data-product-name]').forEach(element => {
+    element.textContent = productName({ id: element.dataset.productName });
+  });
+  // SEO: a meta description acompanha a língua escolhida.
+  document.querySelectorAll('meta[data-content]').forEach(meta => {
+    meta.setAttribute('content', t(meta.dataset.content));
   });
   const switcher = document.querySelector('[data-language]');
   switcher.textContent = state.language === 'pt' ? 'PT / EN' : 'EN / PT';

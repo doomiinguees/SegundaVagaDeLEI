@@ -1,58 +1,66 @@
-import { products, state } from './variables.js';
-import { initializePage, money, productImage, productName, t } from './shared.js';
+import { products, colors, carouselSettings } from './variables.js';
+import { initializePage, money, productImage, productName, productSrcset, t } from './shared.js';
+import { createCarousel } from './carousel.js';
 
-const featuredSlides = document.querySelector('[data-featured-slides]');
-const slideAnnouncement = document.querySelector('[data-slide-announcement]');
+const carouselRoot = document.querySelector('[data-carousel]');
+const slides = [...carouselRoot.querySelectorAll('[data-track] > li')];
+const dots = [...carouselRoot.querySelectorAll('[data-goto]')];
 
-function updateActiveSlide(index) {
-  state.featuredIndex = index;
-  for (const [slideIndex, slide] of Array.from(featuredSlides.children).entries()) {
-    slide.inert = slideIndex !== index;
+createCarousel(carouselRoot, { interval: carouselSettings.interval });
+
+function renderStructuredData() {
+  const absolute = path => new URL(path, location.href).href;
+  let script = document.getElementById('structured-data');
+  if (!script) {
+    script = Object.assign(document.createElement('script'), { type: 'application/ld+json', id: 'structured-data' });
+    document.head.append(script);
   }
-  slideAnnouncement.textContent = productName(products[index]);
+  script.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: t('homeHeading'),
+    itemListElement: products.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Product',
+        name: productName(item),
+        description: t(item.id),
+        image: absolute(productImage(item)),
+        url: absolute(`detailView.html?produto=${item.id}`),
+        brand: { '@type': 'Brand', name: 'DaGo' },
+        offers: {
+          '@type': 'Offer',
+          price: item.price.toFixed(2),
+          priceCurrency: 'EUR',
+          availability: 'https://schema.org/InStock',
+        },
+      },
+    })),
+  });
 }
 
 function renderHome() {
-  featuredSlides.innerHTML = products.map(item => {
-    const name = productName(item);
-    const detailsUrl = `detailView.html?produto=${item.id}`;
-    return `
-      <div class="hero-slide">
-        <div class="container hero-layout">
-          <a class="hero-image-link" href="${detailsUrl}" draggable="false">
-            <img class="hero-image" src="${productImage(item)}" alt="${name}" draggable="false">
-          </a>
-          <div class="hero-copy">
-            <h1><a href="${detailsUrl}">${name}</a></h1>
-            <p>${t(item.id)}</p>
-            <a class="button" href="${detailsUrl}">${t('seeMore')}</a>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-  featuredSlides.scrollTo({ left: state.featuredIndex * featuredSlides.clientWidth, behavior: 'instant' });
-  updateActiveSlide(state.featuredIndex);
+  carouselRoot.setAttribute('aria-roledescription', t('carousel'));
+  slides.forEach((slide, index) => {
+    slide.setAttribute('aria-roledescription', t('slide'));
+    slide.setAttribute('aria-label', `${index + 1} ${t('slideOf')} ${slides.length}`);
+  });
+  dots.forEach(dot => dot.setAttribute('aria-label', `${t('showSlide')} ${productName({ id: dot.dataset.name })}`));
+  document.querySelectorAll('[data-price]').forEach(element => {
+    const item = products.find(({ id }) => id === element.dataset.price);
+    element.textContent = money(item.price);
+  });
 
   document.querySelector('[data-catalog]').innerHTML = products.map(item => `
-    <a class="product-card" href="detailView.html?produto=${item.id}">
-      <img src="${productImage(item)}" alt="">
+    <a class="product-card" href="detailView.html?produto=${item.id}" style="--slide-accent: ${colors[item.color].swatch}">
+      <img src="${productImage(item, 0, 400)}" srcset="${productSrcset(item)}"
+           sizes="(max-width: 25rem) 92vw, (max-width: 42rem) 46vw, 30vw"
+           width="400" height="400" alt="" loading="lazy" decoding="async">
       <span class="product-caption"><strong>${productName(item)}</strong><span>${money(item.price)}</span></span>
     </a>
   `).join('');
+  renderStructuredData();
 }
 
-featuredSlides.addEventListener('scroll', () => {
-  const index = Math.round(featuredSlides.scrollLeft / featuredSlides.clientWidth);
-  if (products[index] && index !== state.featuredIndex) updateActiveSlide(index);
-}, { passive: true });
-
-document.querySelectorAll('[data-slide-step]').forEach(button => {
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    const step = Number(button.dataset.slideStep);
-    const index = (state.featuredIndex + step + products.length) % products.length;
-    featuredSlides.scrollTo({ left: index * featuredSlides.clientWidth });
-  });
-});
-initializePage(() => t('catalog'), renderHome);
+initializePage(() => t('homeTitle'), renderHome);

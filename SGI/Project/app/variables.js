@@ -1,8 +1,9 @@
-// Set modelUrl to the URL of a .glb or .gltf file, relative to detailView.html.
+// modelUrl: ficheiro .glb exportado do Blender (ficheiros *-dobragem.blend), relativo às páginas em /app.
+// accent: cor de destaque da trotinete, usada pela interface quando ela está em destaque no carrossel.
 const products = [
-  { id: 'urbana', folder: 'urbana-azul-ciano', price: 399, color: 'cyan', modelUrl: null },
-  { id: 'compacta', folder: 'compacta-verde-lima', price: 349, color: 'lime', modelUrl: null },
-  { id: 'suspensao', folder: 'suspensao-laranja', price: 499, color: 'orange', modelUrl: null },
+  { id: 'urbana', name: 'DaGo Urbana', folder: 'urbana-azul-ciano', price: 399, color: 'cyan', modelUrl: 'models/urbana.glb' },
+  { id: 'compacta', name: 'DaGo Compacta', folder: 'compacta-verde-lima', price: 349, color: 'lime', modelUrl: 'models/compacta.glb' },
+  { id: 'suspensao', name: 'DaGo Suspensão', folder: 'suspensao-laranja', price: 499, color: 'orange', modelUrl: 'models/suspensao.glb' },
 ];
 
 const colors = {
@@ -11,6 +12,9 @@ const colors = {
   orange: { swatch: '#f37c25', hue: 24 },
   pink: { swatch: '#d83fa4', hue: 321 },
 };
+
+// Nomes (sem o sufixo .001) dos materiais do Blender que levam a cor de destaque de cada trotinete.
+const accentMaterials = ['ciano', 'lima', 'laranja'];
 
 const bases = { standard: 0, medium: 40, premium: 80 };
 const views = [
@@ -21,6 +25,17 @@ const views = [
   { id: 'folded', file: '05-dobrada' },
 ];
 
+// Carrossel da página inicial (coverflow em movimento contínuo desde o carregamento)
+const carouselSettings = {
+  interval: 8000, // ms que demora a passagem de um cartão para o seguinte (sem pausas)
+};
+
+// Visualizador 3D da página de detalhe
+const viewerSettings = {
+  autoRotateSpeed: 1.6, // rotação lenta na horizontal (2 = uma volta a cada 30 s)
+  foldSpeed: 1,         // 1 = velocidade original da animação do Blender (72 frames a 24 fps = 3 s)
+};
+
 const cartKey = 'dago-cart';
 const languageKey = 'dago-language';
 const requestedProduct = new URLSearchParams(location.search).get('produto');
@@ -28,7 +43,9 @@ const product = products.find(({ id }) => id === requestedProduct) ?? products[0
 const selection = { color: product.color, base: 'standard', view: 0 };
 const state = {
   language: localStorage.getItem(languageKey) === 'en' ? 'en' : 'pt',
-  featuredIndex: 0,
 };
 
-export { products, colors, bases, views, cartKey, languageKey, product, selection, state };
+export {
+  products, colors, accentMaterials, bases, views, carouselSettings, viewerSettings,
+  cartKey, languageKey, product, selection, state,
+};

@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Produto · DaGo Trotinetes</title>
+  <meta name="description" content="Trotinetes elétricas dobráveis DaGo: vê o modelo em 3D, escolhe a cor e o tipo de base.">
+  <meta name="theme-color" content="#262829">
   <link rel="icon" href="./assets/logos/dago-icone.svg">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="modulepreload" href="vendor/anime.min.js">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
     {
@@ -17,6 +21,7 @@
   <script type="module" src="detailView.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo" data-text="skip">Saltar para o conteúdo</a>
   <header class="site-header">
     <div class="container masthead">
       <a href="index.html">
@@ -34,6 +39,6 @@
     </div>
   </header>
 
-    <main class="container detail" data-detail></main>
+  <main class="container detail" id="conteudo" data-detail></main>
 </body>
 </html>
