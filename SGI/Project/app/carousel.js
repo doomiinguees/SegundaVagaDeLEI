@@ -1,7 +1,11 @@
-
-import { animate } from './vendor/anime.min.js';
+// Carrossel coverflow em movimento contínuo (GSAP).
+// Uma posição decimal "p" avança +1 a cada intervalo; styleFor(offset) calcula o aspeto de cada cartão
+// a partir da distância contínua ao centro. O GSAP só anima "p", por isso entrada, passos automáticos,
+// saltos (setas/pontos) e travagens partilham a mesma geometria.
+import { gsap } from 'gsap';
 
 const compact = matchMedia('(max-width: 42rem)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 // Aspeto de um cartão a partir da distância (decimal) ao centro: 0 = centro, ±1 = lados, ±1.5 = escondido atrás.
@@ -25,10 +29,11 @@ export function createCarousel(root, { interval = 3000 } = {}) {
   const count = slides.length;
   const dots = [...root.querySelectorAll('[data-goto]')];
   const position = { p: 0 };
-  let animation = null;
+  let tween = null;
   let active = -1;
+  // Roda sempre sozinho; só para quando está fora do ecrã ou com o separador escondido.
+  let inView = true;
 
-  // Distância circular (decimal) do cartão i ao centro.
   function offsetOf(i) {
     let d = (i - position.p) % count;
     if (d > count / 2) d -= count;
@@ -45,42 +50,45 @@ export function createCarousel(root, { interval = 3000 } = {}) {
       slide.style.zIndex = style.zIndex;
     });
     const current = ((Math.round(position.p) % count) + count) % count;
-    if (current !== active) {
-      active = current;
-      slides.forEach((slide, i) => {
-        slide.classList.toggle('is-active', i === active);
-        slide.setAttribute('aria-hidden', String(i !== active));
-        slide.querySelectorAll('a, button').forEach(el => { el.tabIndex = i === active ? 0 : -1; });
-      });
-      dots.forEach((dot, i) => {
-        if (i === active) dot.setAttribute('aria-current', 'true');
-        else dot.removeAttribute('aria-current');
-      });
-    }
+    if (current === active) return;
+    active = current;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === active);
+      // Cartões laterais: fora da ordem de tabulação e dos leitores de ecrã, mas ainda clicáveis.
+      slide.setAttribute('aria-hidden', String(i !== active));
+      slide.querySelectorAll('a, button').forEach(el => { el.tabIndex = i === active ? 0 : -1; });
+    });
+    dots.forEach((dot, i) => {
+      if (i === active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
   }
+
+  const shouldFlow = () => inView && !document.hidden;
 
   // Movimento contínuo: cada passo termina exatamente quando o seguinte começa.
   function flow() {
-    animation = animate(position, {
+    tween?.kill();
+    if (!shouldFlow()) { tween = null; return; }
+    tween = gsap.to(position, {
       p: Math.round(position.p) + 1,
-      duration: interval,
-      ease: 'inOutSine',
+      duration: interval / 1000,
+      ease: 'sine.inOut',
       onUpdate: render,
       onComplete: flow,
     });
   }
 
-  // Ir para um cartão (setas, pontos, clique num cartão lateral): desliza pelo caminho mais curto
-  // e depois retoma o movimento contínuo.
-  function goTo(target) {
-    animation?.pause();
+  // Ir para um cartão pelo caminho mais curto; depois retoma o movimento contínuo.
+  function goTo(target, { duration = reducedMotion ? 0.35 : 0.9 } = {}) {
+    tween?.kill();
     let delta = (target - Math.round(position.p)) % count;
     if (delta > count / 2) delta -= count;
     if (delta < -count / 2) delta += count;
-    animation = animate(position, {
+    tween = gsap.to(position, {
       p: Math.round(position.p) + delta,
-      duration: 900,
-      ease: 'outCubic',
+      duration,
+      ease: 'expo.out',
       onUpdate: render,
       onComplete: flow,
     });
@@ -98,10 +106,35 @@ export function createCarousel(root, { interval = 3000 } = {}) {
     if (event.key === 'ArrowLeft') goTo(active - 1);
     if (event.key === 'ArrowRight') goTo(active + 1);
   });
+  // Fora do ecrã ou com o separador escondido, não gasta CPU.
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    if (inView && !tween?.isActive()) flow();
+    else if (!inView) tween?.pause();
+  }).observe(root);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) tween?.pause();
+    else if (tween && tween.paused()) tween.resume();
+    else flow();
+  });
   compact.addEventListener('change', render);
 
   render();
   root.classList.add('is-ready');
-  flow(); // começa logo que a página carrega
-  return { goTo, get index() { return active; } };
+
+  // Entrada: os cartões chegam de trás e "assentam" no coverflow; depois começa o movimento contínuo.
+  function intro() {
+    tween?.kill();
+    position.p = -0.9;
+    render();
+    tween = gsap.to(position, { p: 0, duration: 1.8, ease: 'expo.out', onUpdate: render, onComplete: flow });
+    return tween;
+  }
+
+  return {
+    goTo,
+    intro,
+    start: flow,
+    get index() { return active; },
+  };
 }

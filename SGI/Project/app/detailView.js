@@ -1,6 +1,8 @@
 import { bases, colors, product, selection, viewerSettings, views } from './variables.js';
-import { initializePage, money, prefersReducedMotion, productImage, productName, productSrcset, readCart, saveCart, t, tint } from './shared.js';
-import { animate } from './vendor/anime.min.js';
+import {
+  absoluteUrl, initializePage, money, motion, prefersReducedMotion, productImage, productName, productSrcset,
+  readCart, saveCart, setCanonical, setMeta, setStructuredData, t, tint,
+} from './shared.js';
 
 const reducedMotion = prefersReducedMotion.matches;
 
@@ -9,6 +11,8 @@ const reducedMotion = prefersReducedMotion.matches;
 // enquanto a imagem lateral é mostrada (carregamento rápido).
 const preview = product.modelUrl ? createPreview() : null;
 let detailRoot = null;
+let firstRender = true;
+const CART_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 8H6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.3" fill="currentColor"/><circle cx="17.5" cy="20" r="1.3" fill="currentColor"/></svg>';
 
 function createPreview() {
   const canvas = document.createElement('canvas');
@@ -93,19 +97,20 @@ function show3D(root, image) {
       return;
     }
     preview.shown = true;
-    // Passagem suave da imagem lateral para o modelo 3D.
-    animate(canvas, { opacity: { from: 0, to: 1 }, duration: reducedMotion ? 0 : 600, ease: 'outQuad' });
-    animate(image, {
-      opacity: 0, duration: reducedMotion ? 0 : 600, ease: 'outQuad',
-      onComplete: () => { image.hidden = true; image.style.opacity = ''; },
+    // Passagem suave da imagem lateral para o modelo 3D (sem GSAP: troca direta).
+    const done = () => { image.hidden = true; image.style.opacity = ''; };
+    motion.then(m => {
+      if (m) { m.crossfade(canvas, image, done); return; }
+      canvas.style.opacity = 1;
+      done();
     });
   });
 }
 
-function radioOption(group, id, label, swatch) {
+function radioOption(group, id, label, swatch, extra = '') {
   const content = swatch
     ? `<span class="swatch" style="--swatch: ${swatch}" aria-hidden="true"></span>`
-    : `<span>${label}</span>`;
+    : `<span>${label}${extra ? `<span class="option-extra">${extra}</span>` : ''}</span>`;
   return `<label class="option" title="${label}">
     <input type="radio" name="${group}" value="${id}" aria-label="${label}" ${selection[group] === id ? 'checked' : ''}>
     ${content}
@@ -128,7 +133,7 @@ function updateDetail(root) {
     stage.classList.remove('is-3d-view');
     root.querySelector('.gallery-canvas')?.remove();
     image.hidden = false;
-    if (changed && !reducedMotion) animate(image, { opacity: { from: 0.2, to: 1 }, duration: 350, ease: 'outQuad' });
+    if (changed) motion.then(m => m?.swapIn(image));
   }
   root.querySelectorAll('.gallery img').forEach(picture => {
     picture.style.filter = tint(product, selection.color);
@@ -136,7 +141,12 @@ function updateDetail(root) {
   root.querySelectorAll('[data-view]').forEach(button => {
     button.setAttribute('aria-pressed', Number(button.dataset.view) === selection.view);
   });
-  root.querySelector('.detail-price').textContent = money(product.price + bases[selection.base]);
+  const price = root.querySelector('.detail-price');
+  const priceText = money(product.price + bases[selection.base]);
+  if (price.textContent && price.textContent !== priceText) motion.then(m => m?.flash(price));
+  price.textContent = priceText;
+  root.querySelector('[data-legend="color"]').textContent = t(selection.color);
+  root.querySelector('[data-legend="base"]').textContent = t(selection.base);
   // A cor escolhida também passa a ser a cor de destaque da interface (ex.: botão abrir/fechar).
   document.documentElement.style.setProperty('--accent', colors[selection.color].swatch);
 }
@@ -144,9 +154,15 @@ function updateDetail(root) {
 function renderDetail() {
   const root = document.querySelector('[data-detail]');
   detailRoot = root;
-  const description = document.querySelector('meta[name="description"]');
-  description?.setAttribute('content', `${productName(product)}: ${t(product.id)} ${t('from')} ${money(product.price)}.`);
+  renderSeo();
   root.innerHTML = `
+    <nav class="breadcrumb" aria-label="${t('breadcrumb')}">
+      <ol>
+        <li><a href="index.html">${t('home')}</a></li>
+        <li><a href="index.html#catalogo">${t('catalog')}</a></li>
+        <li><span aria-current="page">${productName(product)}</span></li>
+      </ol>
+    </nav>
     <div class="gallery">
       <div class="gallery-stage"><img class="gallery-main" width="800" height="800" sizes="(max-width: 42rem) 92vw, 45vw" alt="" fetchpriority="high"></div>
       <div class="thumbnails">
@@ -157,16 +173,20 @@ function renderDetail() {
       </div>
     </div>
     <form class="detail-form">
-      <div><h1>${productName(product)}</h1><p class="detail-price" aria-live="polite"></p></div>
-      <fieldset><legend>${t('color')}</legend><div class="options">
+      <div class="detail-head">
+        <h1>${productName(product)}</h1>
+        <p class="detail-desc">${t(product.id)}</p>
+        <p class="detail-price" aria-live="polite"></p>
+      </div>
+      <fieldset><legend>${t('color')} <span class="legend-value" data-legend="color"></span></legend><div class="options">
         ${Object.entries(colors).map(([id, color]) => radioOption('color', id, t(id), color.swatch)).join('')}
       </div></fieldset>
-      <fieldset><legend>${t('base')}</legend><div class="options">
-        ${Object.keys(bases).map(id => radioOption('base', id, t(id))).join('')}
+      <fieldset><legend>${t('base')} <span class="legend-value" data-legend="base"></span></legend><div class="options">
+        ${Object.entries(bases).map(([id, extra]) => radioOption('base', id, t(id), null, extra ? `+ ${money(extra)}` : '')).join('')}
       </div></fieldset>
       <div data-fold-slot></div>
       <div class="detail-actions">
-        <button class="button" type="submit">${t('add')}</button>
+        <button class="button button-primary" type="submit">${CART_ICON}<span>${t('add')}</span></button>
         <p class="status" role="status"></p>
       </div>
     </form>`;
@@ -198,6 +218,56 @@ function renderDetail() {
     }
     saveCart(lines);
     status.textContent = t('added');
+    motion.then(m => { m?.bumpCart(); m?.flash(status); });
+  });
+  if (firstRender) {
+    firstRender = false;
+    motion.then(m => m?.enterSequence('.breadcrumb, .gallery, .detail-form > *', { delay: 0.05 }));
+  }
+}
+
+// SEO: título, descrição, Open Graph, URL canónico e dados estruturados do produto.
+function renderSeo() {
+  const name = productName(product);
+  const description = `${name}: ${t(product.id)} ${t('from')} ${money(product.price)}.`;
+  const url = `detailView.html?produto=${product.id}`;
+  const image = absoluteUrl(productImage(product));
+  document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  setCanonical(url);
+  setMeta('og:title', `${name} · ${t('siteName')}`);
+  setMeta('og:description', description);
+  setMeta('og:image', image);
+  setMeta('og:image:alt', `${name} · ${t('side')}`);
+  setStructuredData('structured-data', {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Product',
+        name,
+        description: t(product.id),
+        sku: product.id,
+        image: views.map((_, index) => absoluteUrl(productImage(product, index))),
+        brand: { '@type': 'Brand', name: 'DaGo' },
+        color: t(product.color),
+        offers: {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'EUR',
+          lowPrice: product.price.toFixed(2),
+          highPrice: (product.price + Math.max(...Object.values(bases))).toFixed(2),
+          offerCount: Object.keys(bases).length,
+          availability: 'https://schema.org/InStock',
+          url: absoluteUrl(url),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('home'), item: absoluteUrl('index.html') },
+          { '@type': 'ListItem', position: 2, name: t('catalog'), item: absoluteUrl('index.html#catalogo') },
+          { '@type': 'ListItem', position: 3, name, item: absoluteUrl(url) },
+        ],
+      },
+    ],
   });
 }
 

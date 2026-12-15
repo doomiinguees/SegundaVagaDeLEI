@@ -1,11 +1,11 @@
 import { products, bases } from './variables.js';
-import { initializePage, money, productImage, productName, readCart, saveCart, t, tint } from './shared.js';
+import { initializePage, money, motion, productImage, productName, readCart, saveCart, t, tint } from './shared.js';
 
 function cartRow(line, index) {
   const item = products.find(({ id }) => id === line.id);
   return `<article class="cart-item">
-    <div class="container cart-row">
-      <img class="cart-image" src="${productImage(item)}" alt="" style="filter: ${tint(item, line.color)}">
+    <div class="cart-row">
+      <img class="cart-image" src="${productImage(item, 0, 400)}" width="400" height="400" alt="" style="filter: ${tint(item, line.color)}">
       <div class="cart-product">
         <h2><a href="detailView.html?produto=${item.id}">${productName(item)}</a></h2>
         <p>${t('color')}: ${t(line.color)}</p>
@@ -20,31 +20,37 @@ function cartRow(line, index) {
   </article>`;
 }
 
-function updateTotals(root, lines) {
+function updateTotals(root, lines, animateTotal = false) {
   const total = lines.reduce((sum, line, index) => {
     const item = products.find(({ id }) => id === line.id);
     const subtotal = (item.price + bases[line.base]) * line.quantity;
     root.querySelector(`[data-subtotal="${index}"]`).textContent = money(subtotal);
     return sum + subtotal;
   }, 0);
-  root.querySelector('[data-total]').textContent = money(total);
+  const totalElement = root.querySelector('[data-total]');
+  totalElement.textContent = money(total);
+  if (animateTotal) motion.then(m => m?.flash(totalElement));
 }
 
 function renderCart() {
   const root = document.querySelector('[data-cart]');
   const lines = readCart();
-  const heading = `<h1 class="container cart-heading">${t('cart')}</h1>`;
+  const heading = `<h1 class="cart-heading">${t('cart')}</h1>`;
   if (!lines.length) {
-    root.innerHTML = `${heading}<div class="container cart-empty">
-      <p>${t('empty')}</p><a class="button" href="index.html">${t('browse')}</a>
-    </div>`;
+    root.innerHTML = `<div class="container">${heading}<div class="cart-empty">
+      <p>${t('empty')}</p><a class="button button-primary" href="index.html#catalogo">${t('browse')}</a>
+    </div></div>`;
     return;
   }
-  root.innerHTML = `${heading}<div class="cart-list">${lines.map(cartRow).join('')}</div>
-    <div class="container cart-summary">
-      <p>${t('total')}: <strong data-total aria-live="polite"></strong></p>
-      <button class="button" type="button" data-checkout>${t('checkout')}</button>
-    </div>`;
+  root.innerHTML = `<div class="container">${heading}<div class="cart-layout">
+    <div class="cart-list">${lines.map(cartRow).join('')}</div>
+    <aside class="cart-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">${t('summary')}</h2>
+      <p class="summary-total"><span>${t('total')}</span> <strong data-total aria-live="polite"></strong></p>
+      <button class="button button-primary" type="button" data-checkout>${t('checkout')}</button>
+      <a class="button button-ghost" href="index.html#catalogo">${t('continueShopping')}</a>
+    </aside>
+  </div></div>`;
   updateTotals(root, lines);
   root.querySelector('.cart-list').addEventListener('change', ({ target }) => {
     const line = lines[Number(target.dataset.quantity)];
@@ -56,7 +62,7 @@ function renderCart() {
     }
     line.quantity = quantity;
     saveCart(lines);
-    updateTotals(root, lines);
+    updateTotals(root, lines, true);
   });
   root.querySelector('.cart-list').addEventListener('click', ({ target }) => {
     const button = target.closest('[data-remove]');

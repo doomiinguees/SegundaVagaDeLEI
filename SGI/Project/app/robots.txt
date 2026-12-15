@@ -1,0 +1,7 @@
+# DaGo Trotinetes
+User-agent: *
+Allow: /
+Disallow: /cart.html
+Disallow: /sample%20project/
+# Quando o site tiver domínio próprio, acrescentar:
+# Sitemap: https://<domínio>/sitemap.xml

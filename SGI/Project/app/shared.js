@@ -30,6 +30,45 @@ export function tint(item, color) {
 
 export const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+// GSAP é opcional: se o CDN falhar, "motion" resolve para null e as páginas funcionam sem animação.
+export const motion = import('./motion.js').catch(error => {
+  console.warn('Animações indisponíveis (GSAP não carregou).', error);
+  return null;
+});
+
+export const absoluteUrl = path => new URL(path, location.href).href;
+
+// Elemento <script type="application/ld+json"> com id próprio (dados estruturados para SEO).
+export function setStructuredData(id, data) {
+  let script = document.getElementById(id);
+  if (!script) {
+    script = Object.assign(document.createElement('script'), { type: 'application/ld+json', id });
+    document.head.append(script);
+  }
+  script.textContent = JSON.stringify(data);
+}
+
+// <meta> por name ou property, criado se não existir.
+export function setMeta(key, content, attribute = key.startsWith('og:') ? 'property' : 'name') {
+  let meta = document.head.querySelector(`meta[${attribute}="${key}"]`);
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute(attribute, key);
+    document.head.append(meta);
+  }
+  meta.setAttribute('content', content);
+}
+
+export function setCanonical(path) {
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = Object.assign(document.createElement('link'), { rel: 'canonical' });
+    document.head.append(link);
+  }
+  link.href = absoluteUrl(path);
+  setMeta('og:url', link.href);
+}
+
 export function readCart() {
   const saved = localStorage.getItem(cartKey);
   try {
@@ -70,6 +109,10 @@ function renderPage(title, renderContent) {
   document.querySelectorAll('[data-product-name]').forEach(element => {
     element.textContent = productName({ id: element.dataset.productName });
   });
+  document.querySelectorAll('[data-year]').forEach(element => {
+    element.textContent = new Date().getFullYear();
+  });
+  setMeta('og:locale', state.language === 'pt' ? 'pt_PT' : 'en_GB');
   // SEO: a meta description acompanha a língua escolhida.
   document.querySelectorAll('meta[data-content]').forEach(meta => {
     meta.setAttribute('content', t(meta.dataset.content));
@@ -100,4 +143,5 @@ export function initializePage(title, renderContent, onCartChange) {
     onCartChange?.();
   });
   render();
+  motion.then(m => m?.initHeader());
 }

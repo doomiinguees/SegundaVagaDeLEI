@@ -3,14 +3,14 @@
 // - Roda lentamente na horizontal; o cliente pode arrastar (ou usar as setas) para rodar.
 // - A animação de dobragem do Blender é reproduzida completa e à velocidade original
 //   (0,25–0,75 s: abre a patilha; 1–2,5 s: dobra a coluna; 72 frames a 24 fps = 3 s).
-//   O anime.js percorre a linha do tempo, por isso pode ser invertida a meio sem saltos
+//   O GSAP percorre a linha do tempo, por isso pode ser invertida a meio sem saltos
 //   (a fechar → abrir, a coluna sobe primeiro e a patilha fecha no fim).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { animate } from './vendor/anime.min.js';
+import { gsap } from 'gsap';
 import { accentMaterials } from './variables.js';
 
 const DRACO_DECODER = 'https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/libs/draco/gltf/';
@@ -230,7 +230,7 @@ export function createScooterViewer(canvas, { autoRotate = true, autoRotateSpeed
 
   function setFolded(next, { instant = false } = {}) {
     folded = next;
-    foldTween?.pause();
+    foldTween?.kill();
     const target = next ? 1 : 0;
     const distance = Math.abs(target - fold.progress);
     onFoldChange?.(folded);
@@ -240,11 +240,11 @@ export function createScooterViewer(canvas, { autoRotate = true, autoRotateSpeed
       return Promise.resolve(folded);
     }
     return new Promise(resolve => {
-      foldTween = animate(fold, {
+      foldTween = gsap.to(fold, {
         progress: target,
-        // Tempo real do clip do Blender; inverter a meio demora só o que falta.
-        duration: (current.duration * 1000 / foldSpeed) * distance,
-        ease: 'linear', // as curvas de aceleração já vêm dos keyframes do Blender
+        // Tempo real do clip do Blender (em segundos); inverter a meio demora só o que falta.
+        duration: (current.duration / foldSpeed) * distance,
+        ease: 'none', // as curvas de aceleração já vêm dos keyframes do Blender
         onUpdate: applyFold,
         onComplete: () => resolve(folded),
       });
