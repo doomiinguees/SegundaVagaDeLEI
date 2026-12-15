@@ -64,12 +64,13 @@ export function createCarousel(root, { interval = 3000 } = {}) {
     });
   }
 
+  let wheelTimer;
   const shouldFlow = () => inView && !document.hidden;
 
   // Movimento contínuo: cada passo termina exatamente quando o seguinte começa.
   function flow() {
     tween?.kill();
-    if (!shouldFlow()) { tween = null; return; }
+    if (wheelTimer || !shouldFlow()) { tween = null; return; }
     tween = gsap.to(position, {
       p: Math.round(position.p) + 1,
       duration: interval / 1000,
@@ -81,6 +82,8 @@ export function createCarousel(root, { interval = 3000 } = {}) {
 
   // Ir para um cartão pelo caminho mais curto; depois retoma o movimento contínuo.
   function goTo(target, { duration = reducedMotion ? 0.35 : 0.9 } = {}) {
+    clearTimeout(wheelTimer);
+    wheelTimer = undefined;
     tween?.kill();
     let delta = (target - Math.round(position.p)) % count;
     if (delta > count / 2) delta -= count;
@@ -102,6 +105,25 @@ export function createCarousel(root, { interval = 3000 } = {}) {
     if (event.key === 'ArrowLeft') goTo(active - 1);
     if (event.key === 'ArrowRight') goTo(active + 1);
   });
+  // Cada deslocamento do trackpad move o carrossel, incluindo a inércia.
+  root.addEventListener('wheel', event => {
+    if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    tween?.kill();
+    tween = null;
+    clearTimeout(wheelTimer);
+
+    const step = Math.max(1, slides[0].offsetWidth * (compact.matches ? 0.84 : 0.74));
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? step : 1;
+    position.p += event.deltaX * unit / step;
+    render();
+
+    wheelTimer = setTimeout(() => {
+      wheelTimer = undefined;
+      flow();
+    }, 120);
+  }, { passive: false });
+
   // Fora do ecrã ou com o separador escondido, não gasta CPU.
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
