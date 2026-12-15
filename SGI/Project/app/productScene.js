@@ -184,12 +184,32 @@ export function createScooterViewer(canvas, { autoRotate = true, autoRotateSpeed
     controls.update();
   }
 
+  // Zoom: em vez de aproximar a câmara (o que mudaria a perspetiva), mostra só uma janela do
+  // enquadramento com setViewOffset. level = ampliação; (cx, cy) = centro da janela, de 0 a 1.
+  const view = { level: 1, cx: 0.5, cy: 0.5 };
+  function applyView() {
+    const { clientWidth: width, clientHeight: height } = canvas;
+    if (!width || !height) return;
+    if (view.level <= 1.0001) {
+      camera.clearViewOffset();
+      return;
+    }
+    const w = width / view.level;
+    const h = height / view.level;
+    camera.setViewOffset(width, height, view.cx * width - w / 2, view.cy * height - h / 2, w, h);
+  }
+  function setView(level, cx, cy) {
+    Object.assign(view, { level, cx, cy });
+    applyView();
+  }
+
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     if (current) frame(true);
+    applyView();
   }
   new ResizeObserver(resize).observe(canvas);
 
@@ -259,6 +279,7 @@ export function createScooterViewer(canvas, { autoRotate = true, autoRotateSpeed
     toggleFold: () => setFolded(!folded),
     isFolded: () => folded,
     setAccent,
+    setView,
     get visible() { return visible; },
   };
 }

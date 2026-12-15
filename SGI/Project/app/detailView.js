@@ -3,6 +3,7 @@ import {
   absoluteUrl, initializePage, money, motion, prefersReducedMotion, productImage, productName, productSrcset,
   readCart, saveCart, setCanonical, setMeta, setStructuredData, t, tint,
 } from './shared.js';
+import { createStageZoom } from './zoom.js';
 
 const reducedMotion = prefersReducedMotion.matches;
 
@@ -12,6 +13,10 @@ const reducedMotion = prefersReducedMotion.matches;
 const preview = product.modelUrl ? createPreview() : null;
 let detailRoot = null;
 let firstRender = true;
+let zoom = null;
+let gsapRef = null;
+motion.then(m => { gsapRef = m?.gsap ?? null; });
+const zoomLabels = () => ({ zoom: t('zoom'), zoomIn: t('zoomIn'), zoomOut: t('zoomOut'), zoomReset: t('zoomReset') });
 const CART_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 8H6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.3" fill="currentColor"/><circle cx="17.5" cy="20" r="1.3" fill="currentColor"/></svg>';
 
 function createPreview() {
@@ -58,6 +63,7 @@ function createPreview() {
     if (!state.viewer) return;
     // Se o cliente estiver a ver uma imagem, volta à vista 3D para ver a animação.
     if (selection.view !== 0 && detailRoot) {
+      zoom?.reset();
       selection.view = 0;
       updateDetail(detailRoot);
     }
@@ -91,6 +97,7 @@ function show3D(root, image) {
     if (!viewer || !canvas.isConnected || selection.view !== 0) return;
     // Elementos que mudam de cor no 3D: materiais de destaque (ciano/lima/laranja).
     viewer.setAccent(selection.color === product.color ? null : colors[selection.color].swatch);
+    zoom?.apply(); // o modelo acabou de carregar: aplica o zoom atual
     if (preview.shown) {
       image.hidden = true;
       canvas.style.opacity = 1;
@@ -191,11 +198,18 @@ function renderDetail() {
       </div>
     </form>`;
 
+  zoom = createStageZoom(root.querySelector('.gallery-stage'), {
+    image: root.querySelector('.gallery-main'),
+    getViewer: () => (selection.view === 0 && preview?.viewer) || null,
+    getGsap: () => gsapRef,
+    labels: zoomLabels(),
+  });
   placeFoldControl(root);
   updateDetail(root);
   root.querySelector('.thumbnails').addEventListener('click', event => {
     const button = event.target.closest('[data-view]');
     if (!button) return;
+    if (Number(button.dataset.view) !== selection.view) zoom?.reset();
     selection.view = Number(button.dataset.view);
     updateDetail(root);
   });
