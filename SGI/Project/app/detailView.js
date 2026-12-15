@@ -1,5 +1,5 @@
 import { bases, colors, product, selection, views } from './variables.js';
-import { initializePage, money, productImage, readCart, saveCart, t, tint } from './shared.js';
+import { initializePage, money, productImage, productName, readCart, saveCart, t, tint } from './shared.js';
 
 const modelPreview = product.modelUrl
   ? import('./productScene.js').then(({ createProductScene }) => {
@@ -27,14 +27,14 @@ function updateDetail(root) {
   const image = root.querySelector('.gallery-main');
   const imageIndex = Math.max(0, selection.view - 1);
   image.src = productImage(product, imageIndex);
-  image.alt = `${product.name} · ${t(views[imageIndex].id)}`;
+  image.alt = `${productName(product)} · ${t(views[imageIndex].id)}`;
 
   if (selection.view === 0 && modelPreview) {
     const stage = root.querySelector('.gallery-stage');
     modelPreview.then(canvas => {
       if (!canvas || !stage.isConnected || selection.view !== 0) return;
       image.hidden = true;
-      canvas.setAttribute('aria-label', `${product.name} · ${t('modelView')}`);
+      canvas.setAttribute('aria-label', `${productName(product)} · ${t('modelView')}`);
       if (canvas.parentElement !== stage) stage.append(canvas);
     });
   } else {
@@ -63,7 +63,7 @@ function renderDetail() {
       </div>
     </div>
     <form class="detail-form">
-      <div><h1>${product.name}</h1><p class="detail-price" aria-live="polite"></p></div>
+      <div><h1>${productName(product)}</h1><p class="detail-price" aria-live="polite"></p></div>
       <fieldset><legend>${t('color')}</legend><div class="options">
         ${Object.entries(colors).map(([id, color]) => radioOption('color', id, t(id), color.swatch)).join('')}
       </div></fieldset>
@@ -105,4 +105,4 @@ function renderDetail() {
   });
 }
 
-initializePage(() => product.name, renderDetail);
+initializePage(() => productName(product), renderDetail);

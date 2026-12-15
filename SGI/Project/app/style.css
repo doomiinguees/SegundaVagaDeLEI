@@ -58,15 +58,45 @@ h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.04e
 }
 .button:hover { background: #434748; }
 
-.hero { margin-top: 1.75rem; background: var(--panel); }
-.hero-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; }
+.hero { position: relative; margin-top: 1.75rem; background: var(--panel); }
+.hero-viewport { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.hero-viewport::-webkit-scrollbar { display: none; }
+.hero-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.hero .hero-layout { width: min(var(--content), calc(100% - 7rem)); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; }
+.hero-image-link { display: block; min-width: 0; }
 .hero-image { width: 100%; height: clamp(15rem, 24vw, 21rem); object-fit: contain; padding: 1rem; }
 .hero-copy { padding-block: 1.5rem; }
 .hero-copy p { margin: .75rem 0 1.25rem; max-width: 37ch; color: var(--muted); }
-.carousel-controls { display: flex; justify-content: center; align-items: center; gap: .75rem; padding-bottom: 1rem; }
-.carousel-controls button { border: 1px solid #8b8e8e; border-radius: .375rem; background: #fff; color: var(--ink); padding: .35rem .75rem; }
-.carousel-controls button:hover { background: #f7f7f7; }
-.carousel-controls span { font-variant-numeric: tabular-nums; }
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #8b8e8e;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+}
+.hero-arrow:hover { background: #f7f7f7; }
+.hero-arrow[data-slide-step="-1"] { inset-inline-start: .5rem; }
+.hero-arrow[data-slide-step="1"] { inset-inline-end: .5rem; }
+.hero-arrow::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateX(-15%) rotate(-45deg);
+}
+.hero-arrow[data-slide-step="-1"]::before { transform: translateX(15%) rotate(135deg); }
+.hero-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-viewport { scroll-behavior: auto; }
+}
 .catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 3.75rem); padding-block: 1.25rem 2rem; }
 .product-card { display: grid; gap: .75rem; padding: 1rem; border-radius: .75rem; background: var(--panel); }
 .product-card:hover { background: #dedede; }

@@ -1,8 +1,8 @@
 // Set modelUrl to the URL of a .glb or .gltf file, relative to detailView.html.
 const products = [
-  { id: 'urbana', name: 'DaGo Urbana', folder: 'urbana-azul-ciano', price: 399, color: 'cyan', modelUrl: null },
-  { id: 'compacta', name: 'DaGo Compacta', folder: 'compacta-verde-lima', price: 349, color: 'lime', modelUrl: null },
-  { id: 'suspensao', name: 'DaGo Suspensão', folder: 'suspensao-laranja', price: 499, color: 'orange', modelUrl: null },
+  { id: 'urbana', folder: 'urbana-azul-ciano', price: 399, color: 'cyan', modelUrl: null },
+  { id: 'compacta', folder: 'compacta-verde-lima', price: 349, color: 'lime', modelUrl: null },
+  { id: 'suspensao', folder: 'suspensao-laranja', price: 499, color: 'orange', modelUrl: null },
 ];
 
 const colors = {

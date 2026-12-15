@@ -1,5 +1,5 @@
 import { products, bases } from './variables.js';
-import { initializePage, money, productImage, readCart, saveCart, t, tint } from './shared.js';
+import { initializePage, money, productImage, productName, readCart, saveCart, t, tint } from './shared.js';
 
 function cartRow(line, index) {
   const item = products.find(({ id }) => id === line.id);
@@ -7,13 +7,13 @@ function cartRow(line, index) {
     <div class="container cart-row">
       <img class="cart-image" src="${productImage(item)}" alt="" style="filter: ${tint(item, line.color)}">
       <div class="cart-product">
-        <h2><a href="detailView.html?produto=${item.id}">${item.name}</a></h2>
+        <h2><a href="detailView.html?produto=${item.id}">${productName(item)}</a></h2>
         <p>${t('color')}: ${t(line.color)}</p>
         <p>${t('base')}: ${t(line.base)}</p>
-        <button class="remove" type="button" data-remove="${index}" aria-label="${t('remove')} ${item.name}">${t('remove')}</button>
+        <button class="remove" type="button" data-remove="${index}" aria-label="${t('remove')} ${productName(item)}">${t('remove')}</button>
       </div>
       <label>${t('quantity')}
-        <input type="number" min="1" step="1" value="${line.quantity}" data-quantity="${index}" aria-label="${t('quantity')} · ${item.name}">
+        <input type="number" min="1" step="1" value="${line.quantity}" data-quantity="${index}" aria-label="${t('quantity')} · ${productName(item)}">
       </label>
       <p class="line-price"><span>${t('subtotal')}</span><strong data-subtotal="${index}"></strong></p>
     </div>

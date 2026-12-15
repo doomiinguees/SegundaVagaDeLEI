@@ -5,6 +5,10 @@ export function t(key) {
   return translations[state.language][key];
 }
 
+export function productName(item) {
+  return translations[state.language].productNames[item.id];
+}
+
 export function money(amount) {
   return new Intl.NumberFormat(state.language === 'pt' ? 'pt-PT' : 'en-IE', {
     style: 'currency', currency: 'EUR',
@@ -53,10 +57,13 @@ function renderPage(title, renderContent) {
   document.querySelectorAll('[data-label]').forEach(element => {
     element.setAttribute('aria-label', t(element.dataset.label));
   });
+  document.querySelectorAll('[data-alt]').forEach(element => {
+    element.alt = t(element.dataset.alt);
+  });
   const switcher = document.querySelector('[data-language]');
   switcher.textContent = state.language === 'pt' ? 'PT / EN' : 'EN / PT';
   switcher.setAttribute('aria-label', t('switchLanguage'));
-  document.title = `${title()} · DaGo Trotinetes`;
+  document.title = `${title()} · ${t('siteName')}`;
   updateCount();
   renderContent();
 }

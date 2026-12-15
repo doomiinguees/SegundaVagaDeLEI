@@ -1,5 +1,7 @@
 export const translations = {
   pt: {
+    siteName: 'DaGo Trotinetes',
+    productNames: { urbana: 'DaGo Urbana', compacta: 'DaGo Compacta', suspensao: 'DaGo Suspensão' },
     navigation: 'Navegação principal', home: 'Início', cart: 'Carrinho', catalog: 'Trotinetes',
     featured: 'Trotinetes em destaque', previous: 'Anterior', next: 'Seguinte',
     urbana: 'Para as voltas de todos os dias.',
@@ -17,6 +19,8 @@ export const translations = {
     switchLanguage: 'Mudar para inglês',
   },
   en: {
+    siteName: 'DaGo Scooters',
+    productNames: { urbana: 'DaGo Urban', compacta: 'DaGo Compact', suspensao: 'DaGo Suspension' },
     navigation: 'Main navigation', home: 'Home', cart: 'Cart', catalog: 'Scooters',
     featured: 'Featured scooters', previous: 'Previous', next: 'Next',
     urbana: 'Made for everyday rides.',
