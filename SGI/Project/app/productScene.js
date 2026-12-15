@@ -1,10 +1,4 @@
-// Visualizador 3D das trotinetes (three.js).
-// - Carrega os .glb exportados dos ficheiros *-dobragem.blend (comprimidos com Draco).
-// - Roda lentamente na horizontal; o cliente pode arrastar (ou usar as setas) para rodar.
-// - A animação de dobragem do Blender é reproduzida completa e à velocidade original
-//   (0,25–0,75 s: abre a patilha; 1–2,5 s: dobra a coluna; 72 frames a 24 fps = 3 s).
-//   O GSAP percorre a linha do tempo, por isso pode ser invertida a meio sem saltos
-//   (a fechar → abrir, a coluna sobe primeiro e a patilha fecha no fim).
+
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';

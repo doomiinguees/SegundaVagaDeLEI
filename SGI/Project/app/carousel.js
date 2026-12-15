@@ -54,7 +54,7 @@ export function createCarousel(root, { interval = 3000 } = {}) {
     active = current;
     slides.forEach((slide, i) => {
       slide.classList.toggle('is-active', i === active);
-      // Cartões laterais: fora da ordem de tabulação e dos leitores de ecrã, mas ainda clicáveis.
+      // Cartões laterais: fora da ordem de tabulação e dos leitores de ecrã, mas clicáveis com o rato.
       slide.setAttribute('aria-hidden', String(i !== active));
       slide.querySelectorAll('a, button').forEach(el => { el.tabIndex = i === active ? 0 : -1; });
     });
@@ -97,11 +97,7 @@ export function createCarousel(root, { interval = 3000 } = {}) {
   root.querySelector('[data-step="-1"]').addEventListener('click', () => goTo(active - 1));
   root.querySelector('[data-step="1"]').addEventListener('click', () => goTo(active + 1));
   dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
-  slides.forEach((slide, i) => slide.addEventListener('click', event => {
-    if (i === active) return;
-    event.preventDefault();
-    goTo(i);
-  }));
+  // A ligação de cada cartão cobre o cartão todo e leva ao produto (também nos laterais).
   root.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') goTo(active - 1);
     if (event.key === 'ArrowRight') goTo(active + 1);

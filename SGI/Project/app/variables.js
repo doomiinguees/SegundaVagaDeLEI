@@ -1,9 +1,10 @@
 // modelUrl: ficheiro .glb exportado do Blender (ficheiros *-dobragem.blend), relativo às páginas em /app.
+// featured: true = aparece no carrossel da página inicial (as 3 principais).
 // accent: cor de destaque da trotinete, usada pela interface quando ela está em destaque no carrossel.
 const products = [
-  { id: 'urbana', name: 'DaGo Urbana', folder: 'urbana-azul-ciano', price: 399, color: 'cyan', modelUrl: 'models/urbana.glb' },
-  { id: 'compacta', name: 'DaGo Compacta', folder: 'compacta-verde-lima', price: 349, color: 'lime', modelUrl: 'models/compacta.glb' },
-  { id: 'suspensao', name: 'DaGo Suspensão', folder: 'suspensao-laranja', price: 499, color: 'orange', modelUrl: 'models/suspensao.glb' },
+  { id: 'urbana', name: 'DaGo Urbana', folder: 'urbana-azul-ciano', price: 399, color: 'cyan', modelUrl: 'models/urbana.glb', featured: true },
+  { id: 'compacta', name: 'DaGo Compacta', folder: 'compacta-verde-lima', price: 349, color: 'lime', modelUrl: 'models/compacta.glb', featured: true },
+  { id: 'suspensao', name: 'DaGo Suspensão', folder: 'suspensao-laranja', price: 499, color: 'orange', modelUrl: 'models/suspensao.glb', featured: true },
 ];
 
 const colors = {
@@ -30,6 +31,11 @@ const carouselSettings = {
   interval: 8000, // ms que demora a passagem de um cartão para o seguinte (sem pausas)
 };
 
+// Lugares no catálogo. Os que não têm trotinete em "products" aparecem como
+// "Brevemente". Para lançar um modelo novo basta acrescentá-lo a "products" (e às traduções):
+// ocupa automaticamente um destes lugares.
+const productSlots = 6;
+
 // Visualizador 3D da página de detalhe
 const viewerSettings = {
   autoRotateSpeed: 1.6, // rotação lenta na horizontal (2 = uma volta a cada 30 s)
@@ -46,6 +52,6 @@ const state = {
 };
 
 export {
-  products, colors, accentMaterials, bases, views, carouselSettings, viewerSettings,
+  products, colors, accentMaterials, bases, views, carouselSettings, productSlots, viewerSettings,
   cartKey, languageKey, product, selection, state,
 };
